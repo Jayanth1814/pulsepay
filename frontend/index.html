@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulsePay — Digital Wallet &amp; Instant Payments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- AUTH VIEW -->
+  <main id="auth-view" class="auth-shell">
+    <section class="auth-hero">
+      <div class="brand-lockup">
+        <svg class="brand-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="url(#pulseGrad)" />
+          <path d="M11 22h5l3-8 4 13 3-5h3" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          <defs>
+            <linearGradient id="pulseGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#6366F1" />
+              <stop offset="1" stop-color="#10B981" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <div>
+          <h1 class="brand-name">PulsePay</h1>
+          <p class="brand-tag">Smart Digital Wallet &amp; UPI Transfers</p>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <h2>Fast, transparent wallet transfers with instant Transaction IDs.</h2>
+        <p>Deposit funds, credit your wallet, and send money to any PulsePay ID with full PostgreSQL &amp; Supabase ledger tracking.</p>
+      </div>
+
+      <div class="feature-pills">
+        <span>Instant TXN IDs</span>
+        <span>Deposit &amp; Credit</span>
+        <span>Supabase Ready</span>
+      </div>
+    </section>
+
+    <section class="auth-card-wrap">
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button id="tab-login" class="auth-tab active" type="button">Sign In</button>
+          <button id="tab-register" class="auth-tab" type="button">Create Account</button>
+        </div>
+
+        <form id="login-form" class="auth-form">
+          <div class="field">
+            <label for="login-identifier">Phone, Email, or PulsePay ID</label>
+            <input id="login-identifier" type="text" placeholder="e.g. aarav@pulsepay or 9876543210" required />
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" placeholder="Enter your password" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Sign In to PulsePay</button>
+          <button id="fill-demo-btn" type="button" class="btn btn-ghost btn-full">
+            Use Demo Account (aarav@pulsepay)
+          </button>
+        </form>
+
+        <form id="register-form" class="auth-form hidden">
+          <div class="field">
+            <label for="reg-name">Full Name</label>
+            <input id="reg-name" type="text" placeholder="e.g. Rohan Verma" required />
+          </div>
+          <div class="field">
+            <label for="reg-phone">10-Digit Mobile Number</label>
+            <input id="reg-phone" type="tel" maxlength="10" placeholder="e.g. 9876501234" required />
+          </div>
+          <div class="field">
+            <label for="reg-email">Email Address</label>
+            <input id="reg-email" type="email" placeholder="e.g. rohan@example.com" required />
+          </div>
+          <div class="field">
+            <label for="reg-password">Password (min 6 chars)</label>
+            <input id="reg-password" type="password" minlength="6" placeholder="Create a strong password" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Create Wallet Account</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashboard-view" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <svg class="brand-icon-sm" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="url(#pulseGrad2)" />
+          <path d="M11 22h5l3-8 4 13 3-5h3" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          <defs>
+            <linearGradient id="pulseGrad2" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#6366F1" />
+              <stop offset="1" stop-color="#10B981" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="topbar-title">PulsePay</span>
+        <span id="mode-badge" class="mode-badge">Checking...</span>
+      </div>
+
+      <div class="topbar-right">
+        <button id="copy-upi-btn" class="upi-chip" type="button" title="Click to copy PulsePay ID">
+          <span id="user-upi-display">user@pulsepay</span>
+          <span class="copy-tag">Copy</span>
+        </button>
+        <button id="logout-btn" class="btn btn-outline-sm" type="button">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <!-- Left Column: Wallet & Actions -->
+      <div class="left-col">
+        <section class="wallet-card">
+          <div class="wallet-card-top">
+            <div>
+              <p class="wallet-greeting">Welcome back, <strong id="user-name-display">User</strong></p>
+              <p class="wallet-label">Available Wallet Balance</p>
+            </div>
+            <button id="toggle-balance-btn" class="icon-btn" type="button">Hide</button>
+          </div>
+
+          <div class="wallet-balance-row">
+            <h2 id="wallet-balance-display" class="wallet-balance">₹0.00</h2>
+          </div>
+
+          <div class="quick-actions">
+            <button class="action-pill active" data-action="deposit" type="button">Deposit</button>
+            <button class="action-pill" data-action="credit" type="button">Credit</button>
+            <button class="action-pill" data-action="transfer" type="button">Send Money</button>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <h3 id="action-panel-title" class="panel-title">Deposit Funds</h3>
+          <p id="action-panel-subtitle" class="panel-subtitle">Add money to your PulsePay wallet and generate a Transaction ID.</p>
+
+          <form id="wallet-action-form" class="action-form">
+            <div id="recipient-group" class="field hidden">
+              <div class="label-row">
+                <label for="recipient-input">Recipient PulsePay ID or Phone</label>
+                <button id="fill-recipient-btn" class="link-btn" type="button">Try priya@pulsepay</button>
+              </div>
+              <input id="recipient-input" type="text" placeholder="e.g. priya@pulsepay or 9123456780" />
+            </div>
+
+            <div class="field">
+              <label for="amount-input">Amount (INR)</label>
+              <input id="amount-input" type="number" min="1" max="100000" step="0.01" placeholder="Enter amount e.g. 500" required />
+              <div class="amount-chips">
+                <button type="button" class="chip-btn" data-amount="500">+₹500</button>
+                <button type="button" class="chip-btn" data-amount="1000">+₹1,000</button>
+                <button type="button" class="chip-btn" data-amount="2500">+₹2,500</button>
+                <button type="button" class="chip-btn" data-amount="5000">+₹5,000</button>
+              </div>
+            </div>
+
+            <div id="method-group" class="field">
+              <label for="method-select">Payment Source</label>
+              <select id="method-select">
+                <option value="HDFC Bank ••4821">HDFC Bank ••4821</option>
+                <option value="ICICI Debit Card ••9012">ICICI Debit Card ••9012</option>
+                <option value="External UPI App">External UPI App</option>
+                <option value="NetBanking">NetBanking</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="note-input">Note (Optional)</label>
+              <input id="note-input" type="text" maxlength="100" placeholder="e.g. Monthly savings or dinner split" />
+            </div>
+
+            <button id="action-submit-btn" type="submit" class="btn btn-primary btn-full">
+              Confirm Deposit
+            </button>
+          </form>
+        </section>
+      </div>
+
+      <!-- Right Column: Transaction History -->
+      <section class="panel-card history-card">
+        <div class="history-header">
+          <div>
+            <h3 class="panel-title">Transaction History</h3>
+            <p class="panel-subtitle">Click any transaction to view its official ID &amp; receipt</p>
+          </div>
+          <div class="search-box">
+            <input id="txn-search-input" type="search" placeholder="Search TXN ID or note..." />
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="ALL" type="button">All</button>
+          <button class="filter-btn" data-filter="DEPOSIT" type="button">Deposits</button>
+          <button class="filter-btn" data-filter="CREDIT" type="button">Credits</button>
+          <button class="filter-btn" data-filter="TRANSFER" type="button">Transfers</button>
+        </div>
+
+        <div id="txn-list" class="txn-list">
+          <p class="empty-state">Loading transactions...</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- RECEIPT MODAL -->
+  <div id="receipt-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="status-badge">SUCCESS</span>
+        <button id="close-modal-btn" class="icon-btn" type="button">Close</button>
+      </div>
+      <h3 id="receipt-amount" class="receipt-amount">₹0.00</h3>
+      <p id="receipt-type" class="receipt-type">DEPOSIT</p>
+
+      <div class="receipt-rows">
+        <div class="receipt-row">
+          <span>Transaction ID</span>
+          <strong id="receipt-ref" class="mono">TXN...</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Payment Method</span>
+          <strong id="receipt-method">-</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Date &amp; Time</span>
+          <strong id="receipt-date">-</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Details / Note</span>
+          <strong id="receipt-note">-</strong>
+        </div>
+      </div>
+
+      <button id="copy-txn-btn" class="btn btn-outline-sm btn-full" type="button">Copy Transaction ID</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
