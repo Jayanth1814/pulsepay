@@ -206,7 +206,16 @@ const db = {
       .maybeSingle();
 
     if (error) throw error;
-    return data;
+    if (data) return data;
+
+    const { data: created, error: createErr } = await supabase
+      .from('wallets')
+      .insert({ user_id: userId, balance: 0.0, currency: 'INR' })
+      .select('*')
+      .single();
+
+    if (createErr) throw createErr;
+    return created;
   },
 
   async updateWalletBalance(userId, newBalance) {

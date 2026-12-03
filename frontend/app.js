@@ -50,9 +50,10 @@ function setAuthTab(tab) {
 }
 
 function renderWallet() {
-  if (!state.user || !state.wallet) return;
+  if (!state.user) return;
   el('user-name-display').textContent = state.user.full_name;
   el('user-upi-display').textContent = state.user.upi_id;
+  if (!state.wallet) return;
   el('wallet-balance-display').textContent = state.hideBalance
     ? '₹ ••••••'
     : formatINR(state.wallet.balance);

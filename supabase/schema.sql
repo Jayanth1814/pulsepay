@@ -51,3 +51,8 @@ CREATE INDEX IF NOT EXISTS idx_transactions_created_at ON public.transactions(cr
 ALTER TABLE public.users ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.wallets ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.transactions ENABLE ROW LEVEL SECURITY;
+
+-- Grant table privileges to service_role for server-side access
+GRANT USAGE ON SCHEMA public TO service_role, anon, authenticated;
+GRANT ALL PRIVILEGES ON TABLE public.users, public.wallets, public.transactions TO service_role;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO service_role;
